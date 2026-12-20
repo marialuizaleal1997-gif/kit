@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AZBEEL — Press kit PRO</title>
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: #0d0d0d;
+      --text: #ffffff;
+      --muted: #9a9a9a;
+      --line: rgba(255, 255, 255, 0.14);
+      --max: 920px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Top Minimal Header */
+    .top-bar {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 24px 20px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .top-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .top-links a:hover { color: var(--text); }
+    .lang-switch {
+      display: flex;
+      gap: 6px;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .lang-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 5px 9px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      color: var(--bg);
+      background: var(--text);
+      border-color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Editorial Hero */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 34px 20px 28px;
+      text-align: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .hero-title {
+      margin: 0;
+      font-size: clamp(2.8rem, 8vw, 5.2rem);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      line-height: 0.96;
+      text-transform: uppercase;
+    }
+    .hero-media {
+      margin: 26px auto 22px;
+      max-width: 780px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .hero-media img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+    .social-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 22px;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .social-row a:hover { color: var(--text); }
+
+    /* Single Column Editorial Stack */
+    .container {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .section {
+      padding: 44px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    /* Bio Dual Column (PT / EN) */
+    .bio-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+      font-size: 0.96rem;
+      line-height: 1.72;
+      color: #e6e6e6;
+    }
+    .bio-columns p { margin: 0 0 14px; }
+
+    /* Highlights / Instagram Grid */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .post-card {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+    }
+    .post-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+    .post-caption {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 12px;
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: linear-gradient(to top, rgba(0,0,0,0.88), transparent);
+    }
+
+    /* Support Track */
+    .support-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 26px;
+      font-size: clamp(1.05rem, 2.5vw, 1.55rem);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #f0f0f0;
+    }
+
+    /* Quick Contact Strip */
+    .contact-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .pill-link {
+      border: 1px solid var(--line);
+      padding: 11px 18px;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: var(--surface);
+    }
+    .pill-link:hover {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    /* Logo e fotos do artista */
+    .press-pack-box {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 28px;
+      text-align: center;
+    }
+    .press-pack-box p {
+      margin: 0 0 18px;
+      font-size: 0.86rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .logo-preview {
+      max-width: 260px;
+      max-height: 110px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 20px;
+    }
+
+    /* VIP Form */
+    .vip-form {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .vip-form input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text);
+      padding: 13px 14px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .vip-form input:focus { border-color: var(--text); }
+    .submit-btn {
+      grid-column: 1 / -1;
+      background: var(--text);
+      color: var(--bg);
+      border: none;
+      padding: 14px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .vip-status {
+      grid-column: 1 / -1;
+      font-size: 0.84rem;
+      color: #bdbdbd;
+      min-height: 18px;
+    }
+
+    /* Media Embeds */
+    .media-stack {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .embed-slot {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 20px;
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .embed-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+      border: 1px dashed var(--line);
+      padding: 18px;
+      text-align: center;
+    }
+
+    /* Footer */
+    footer {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .footer-nav { display: flex; flex-wrap: wrap; gap: 18px; }
+
+    @media (max-width: 720px) {
+      .highlights-grid { grid-template-columns: 1fr; }
+      .vip-form { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <nav class="top-links">
+      <a href="#bio">bio</a>
+      <a href="#tracks">Tracks and DJ sets</a>
+      <a href="#contact">contact</a>
+    </nav>
+    <div class="lang-switch">
+      <button type="button" class="lang-btn active" id="btnPT" onclick="setLang('pt')">PT</button>
+      <button type="button" class="lang-btn" id="btnEN" onclick="setLang('en')">EN</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-kicker">Press kit PRO</div>
+    <h1 class="hero-title">AZBEEL</h1>
+    <div class="hero-media">
+      <img src="assets/hero-azbeel.jpg" alt="AZBEEL" />
+    </div>
+    <div class="social-row">
+      <a href="https://open.spotify.com/" target="_blank" rel="noopener">Spotify</a>
+      <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://youtube.com/" target="_blank" rel="noopener">Youtube</a>
+      <a href="https://soundcloud.com/" target="_blank" rel="noopener">SoundCloud</a>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="section" id="bio">
+      <div class="section-label">bio</div>
+      <div class="bio-columns">
+        <div>
+          <p>Vindo do fundo da cena eletrônica underground, o projeto <strong>AZBEEL</strong> constrói sets de alta precisão, tensão hipnótica e identidade sonora marcante para pistas exigentes.</p>
+          <p>Com apresentações pensadas para horários de pico, clubes e festivais, conecta estética contemporânea, leitura de crowd e presença de palco consistente.</p>
+        </div>
+        <div>
+          <p>Emerging from the underground electronic circuit, <strong>AZBEEL</strong> delivers high-precision sets, hypnotic tension, and a distinct sonic identity built for discerning dancefloors.</p>
+          <p>Designed for peak-time slots, clubs, and open-air festivals, the project bridges contemporary aesthetics, crowd control, and reliable stage presence.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-label">Highlights / destaques</div>
+      <div class="highlights-grid">
+        <a class="post-card" href="https://instagram.com/" target="_blank" rel="noopener">
+          <img src="assets/foto-1.jpg" alt="AZBEEL Destaque 1" />
+          <div class="post-caption">View this post on Instagram</div>
+        </a>
+        <a class="post-card" href="https://instagram.com/" target="_blank" rel="noopener">
+          <img src="assets/foto-2.jpg" alt="AZBEEL Destaque 2" />
+          <div class="post-caption">View this post on Instagram</div>
+        </a>
+        <a class="post-card" href="https://instagram.com/" target="_blank" rel="noopener">
+          <img src="assets/foto-3.jpg" alt="AZBEEL Destaque 3" />
+          <div class="post-caption">View this post on Instagram</div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-label">support track</div>
+      <div class="support-list">
+        <span>Labirinto Psicodélico</span>
+        <span>Resident DJs</span>
+        <span>Underground Radio</span>
+        <span>Club Circuits</span>
+        <span>Festival Selects</span>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="section-label">contact</div>
+      <div class="contact-strip">
+        <a class="pill-link" href="https://wa.me/" target="_blank" rel="noopener">Whatsapp</a>
+        <a class="pill-link" href="mailto:booking@azbeel-artist.com">Envelope</a>
+        <a class="pill-link" href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-label">Logo e fotos do artista / Artist's photos and logo</div>
+      <div class="press-pack-box">
+        <img src="assets/logo-azbeel.png" alt="AZBEEL Logo" class="logo-preview" />
+        <p id="pressPackHint">clique no ícone abaixo para acessar:</p>
+        <a class="pill-link" href="assets/azbeel-press-pack.zip" download>Download Press Pack (ZIP)</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-label">Join my VIP list</div>
+      <p style="color:var(--muted);margin:0 0 18px;" id="vipSubtitle">
+        Preencha o formulário e receba meus sets, músicas e todas as minhas atualizações:
+      </p>
+      <form class="vip-form" onsubmit="submitVip(event)">
+        <input type="text" id="vipName" placeholder="Name" required />
+        <input type="email" id="vipEmail" placeholder="E-mail" required />
+        <input type="tel" id="vipPhone" placeholder="WhatsApp" />
+        <button type="submit" class="submit-btn">enviar</button>
+        <div class="vip-status" id="vipStatus"></div>
+      </form>
+    </section>
+
+    <section class="section" id="tracks">
+      <div class="section-label">Tracks and DJ sets</div>
+      <div class="media-stack">
+        <div class="embed-slot">
+          <strong style="font-size:0.8rem;letter-spacing:0.14em;text-transform:uppercase;">SoundCloud / Mixes</strong>
+          <div class="embed-note">Cola aqui o &lt;iframe&gt; do SoundCloud ou tracklist do AZBEEL.</div>
+        </div>
+        <div class="embed-slot">
+          <strong style="font-size:0.8rem;letter-spacing:0.14em;text-transform:uppercase;">Videos / Live Sets</strong>
+          <div class="embed-note">Cola aqui o &lt;iframe&gt; do YouTube do AZBEEL.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>PRESS KIT PRO ®</div>
+    <div class="footer-nav">
+      <a href="#tracks">videos</a>
+      <a href="#tracks">Tracks</a>
+      <a href="#contact">social</a>
+      <a href="https://wa.me/" target="_blank" rel="noopener">Whatsapp</a>
+    </div>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      document.getElementById('btnPT').classList.toggle('active', lang === 'pt');
+      document.getElementById('btnEN').classList.toggle('active', lang === 'en');
+      document.getElementById('pressPackHint').textContent =
+        lang === 'en' ? 'Click the button below to access.' : 'clique no ícone abaixo para acessar:';
+      document.getElementById('vipSubtitle').textContent =
+        lang === 'en'
+          ? 'Fill out the form and receive my sets, music, and all my updates:'
+          : 'Preencha o formulário e receba meus sets, músicas e todas as minhas atualizações:';
+    }
+
+    function submitVip(e) {
+      e.preventDefault();
+      const name = document.getElementById('vipName').value.trim();
+      const email = document.getElementById('vipEmail').value.trim();
+      const whatsapp = document.getElementById('vipPhone').value.trim();
+      const list = JSON.parse(localStorage.getItem('azbeel_vip_list') || '[]');
+      list.push({ name, email, whatsapp, date: new Date().toISOString() });
+      localStorage.setItem('azbeel_vip_list', JSON.stringify(list));
+      document.getElementById('vipStatus').textContent = `Registado: ${name} (${email}).`;
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
