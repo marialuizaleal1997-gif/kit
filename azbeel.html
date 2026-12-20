@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AZBEEL</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #000000;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    /* Topo tipo bio-link / press kit mobile */
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #b3b3b3;
+      margin-bottom: 22px;
+    }
+    .top-nav-left { display: flex; gap: 16px; }
+    .top-nav a:hover { color: #fff; }
+    .lang { display: flex; gap: 6px; font-size: 11px; }
+    .lang button {
+      background: none;
+      border: 1px solid #262626;
+      color: #888;
+      padding: 3px 7px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .lang button.on {
+      background: #fff;
+      color: #000;
+      border-color: #fff;
+      font-weight: 700;
+    }
+
+    .artist-head {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 20%;
+      border: 1px solid #262626;
+      display: block;
+      margin: 0 auto 12px;
+      background: #111;
+    }
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .sub {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #9e9e9e;
+    }
+
+    .icons {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin: 14px 0 22px;
+      font-size: 13px;
+      color: #d4d4d4;
+    }
+
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 15px 18px;
+      background: #111111;
+      border: 1px solid #242424;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .btn-row:hover { background: #1a1a1a; border-color: #3a3a3a; }
+    .btn-row span.muted { color: #888; font-weight: 400; font-size: 12px; }
+
+    .block {
+      margin-top: 10px;
+      background: #111111;
+      border: 1px solid #242424;
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .block-title {
+      font-size: 12px;
+      color: #9e9e9e;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 0 0 12px;
+    }
+
+    .bio-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #e5e5e5;
+      margin: 0 0 10px;
+    }
+    .bio-text:last-child { margin-bottom: 0; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .grid-3 img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 8px;
+      background: #181818;
+      display: block;
+    }
+
+    .supports {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .supports span {
+      background: #191919;
+      border: 1px solid #282828;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      color: #ddd;
+    }
+
+    .vip-form { display: flex; flex-direction: column; gap: 8px; }
+    .vip-form input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 1px solid #2a2a2a;
+      background: #090909;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+    .vip-form button {
+      width: 100%;
+      padding: 13px;
+      border-radius: 10px;
+      border: none;
+      background: #ffffff;
+      color: #000000;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vip-msg { font-size: 12px; color: #a3e635; min-height: 16px; }
+
+    .embed-frame {
+      width: 100%;
+      border: 0;
+      border-radius: 10px;
+      background: #090909;
+    }
+
+    .foot {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 11px;
+      color: #666;
+      letter-spacing: 0.12em;
+    }
+    .foot-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: #888;
+    }
+
+    .collapse { display: none; margin-top: 10px; }
+    .collapse.open { display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-nav">
+      <div class="top-nav-left">
+        <a href="#bio-sec" onclick="toggleSec('bio-sec', event)">bio</a>
+        <a href="#sets-sec" onclick="toggleSec('sets-sec', event)">Tracks and DJ sets</a>
+        <a href="#contact-sec">contact</a>
+      </div>
+      <div class="lang">
+        <button type="button" id="lPT" class="on" onclick="setLang('pt')">PT</button>
+        <button type="button" id="lEN" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+
+    <div class="artist-head">
+      <img src="assets/hero-azbeel.jpg" alt="AZBEEL" class="avatar" />
+      <h1>AZBEEL</h1>
+      <p class="sub" id="subLine">DJ &amp; Produtor</p>
+      <div class="icons">
+        <a href="https://open.spotify.com/" target="_blank" rel="noopener">Spotify</a>
+        <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://youtube.com/" target="_blank" rel="noopener">Youtube</a>
+      </div>
+    </div>
+
+    <div class="stack" id="contact-sec">
+      <a class="btn-row" href="https://wa.me/" target="_blank" rel="noopener">
+        <span>Whatsapp</span><span class="muted">↗</span>
+      </a>
+      <a class="btn-row" href="mailto:booking@azbeel-artist.com">
+        <span>Envelope</span><span class="muted">↗</span>
+      </a>
+      <a class="btn-row" href="https://instagram.com/" target="_blank" rel="noopener">
+        <span>Instagram</span><span class="muted">↗</span>
+      </a>
+      <a class="btn-row" href="assets/azbeel-press-pack.zip" download>
+        <span id="packLabel">Logo e fotos do artista</span><span class="muted">ZIP</span>
+      </a>
+    </div>
+
+    <div class="block" id="bio-sec">
+      <div class="block-title">bio</div>
+      <p class="bio-text" id="bioP1">
+        Vindo do fundo da cena eletrônica underground, AZBEEL constrói sets de alta precisão, tensão hipnótica e identidade sonora marcante para pistas exigentes.
+      </p>
+      <p class="bio-text" id="bioP2">
+        Com apresentações pensadas para horários de pico, clubes e festivais, conecta estética contemporânea e leitura de crowd.
+      </p>
+    </div>
+
+    <div class="block">
+      <div class="block-title">destaques</div>
+      <div class="grid-3">
+        <a href="https://instagram.com/" target="_blank" rel="noopener"><img src="assets/foto-1.jpg" alt="AZBEEL 1" /></a>
+        <a href="https://instagram.com/" target="_blank" rel="noopener"><img src="assets/foto-2.jpg" alt="AZBEEL 2" /></a>
+        <a href="https://instagram.com/" target="_blank" rel="noopener"><img src="assets/foto-3.jpg" alt="AZBEEL 3" /></a>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">support track</div>
+      <div class="supports">
+        <span>Labirinto Psicodélico</span>
+        <span>Resident DJs</span>
+        <span>Underground Radio</span>
+        <span>Festival Selects</span>
+      </div>
+    </div>
+
+    <div class="block" id="sets-sec">
+      <div class="block-title">Tracks and DJ sets</div>
+      <div class="stack">
+        <a class="btn-row" href="https://soundcloud.com/" target="_blank" rel="noopener">
+          <span>SoundCloud</span><span class="muted">↗</span>
+        </a>
+        <a class="btn-row" href="https://youtube.com/" target="_blank" rel="noopener">
+          <span>YouTube Live Set</span><span class="muted">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">Join my VIP list</div>
+      <p class="bio-text" id="vipHint" style="color:#9e9e9e;font-size:13px;">
+        Preencha o formulário e receba meus sets, músicas e todas as minhas atualizações:
+      </p>
+      <form class="vip-form" onsubmit="saveVip(event)">
+        <input type="text" id="vName" placeholder="Name" required />
+        <input type="email" id="vEmail" placeholder="E-mail" required />
+        <input type="tel" id="vPhone" placeholder="WhatsApp" />
+        <button type="submit" id="vBtn">enviar</button>
+        <div class="vip-msg" id="vMsg"></div>
+      </form>
+    </div>
+
+    <div class="foot">
+      <div>PRESS KIT PRO ®</div>
+      <div class="foot-links">
+        <a href="#sets-sec">videos</a>
+        <a href="#sets-sec">Tracks</a>
+        <a href="#contact-sec">social</a>
+        <a href="https://wa.me/" target="_blank" rel="noopener">Whatsapp</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.getElementById('lPT').classList.toggle('on', lang === 'pt');
+      document.getElementById('lEN').classList.toggle('on', lang === 'en');
+      if (lang === 'en') {
+        document.getElementById('subLine').textContent = 'DJ & Producer';
+        document.getElementById('packLabel').textContent = "Artist's photos and logo";
+        document.getElementById('bioP1').textContent = 'Emerging from the underground electronic circuit, AZBEEL delivers high-precision sets, hypnotic tension, and a distinct sonic identity.';
+        document.getElementById('bioP2').textContent = 'Built for peak-time slots, clubs, and festivals with consistent crowd control.';
+        document.getElementById('vipHint').textContent = 'Fill out the form and receive my sets, music, and all my updates:';
+        document.getElementById('vBtn').textContent = 'send';
+      } else {
+        document.getElementById('subLine').textContent = 'DJ & Produtor';
+        document.getElementById('packLabel').textContent = 'Logo e fotos do artista';
+        document.getElementById('bioP1').textContent = 'Vindo do fundo da cena eletrônica underground, AZBEEL constrói sets de alta precisão, tensão hipnótica e identidade sonora marcante para pistas exigentes.';
+        document.getElementById('bioP2').textContent = 'Com apresentações pensadas para horários de pico, clubes e festivais, conecta estética contemporânea e leitura de crowd.';
+        document.getElementById('vipHint').textContent = 'Preencha o formulário e receba meus sets, músicas e todas as minhas atualizações:';
+        document.getElementById('vBtn').textContent = 'enviar';
+      }
+    }
+
+    function toggleSec(id, ev) {
+      ev.preventDefault();
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function saveVip(e) {
+      e.preventDefault();
+      const name = document.getElementById('vName').value.trim();
+      const email = document.getElementById('vEmail').value.trim();
+      const phone = document.getElementById('vPhone').value.trim();
+      const arr = JSON.parse(localStorage.getItem('azbeel_vip') || '[]');
+      arr.push({ name, email, phone, at: new Date().toISOString() });
+      localStorage.setItem('azbeel_vip', JSON.stringify(arr));
+      document.getElementById('vMsg').textContent = 'OK';
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
